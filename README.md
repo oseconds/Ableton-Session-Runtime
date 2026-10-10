@@ -16,12 +16,12 @@ The project explores an environment where patterns, MIDI clips, control signals,
 
 **Session as Runtime.** Prepare new clips/scenes without interrupting playback, then ask Live to launch them using native quantization. Live owns timing, instruments and audio.
 
-**Human–Agent Collaboration.** A code editor, musician, and MCP-connected agent use the same named objects and high-level commands. Any actor with permission can compose, prepare, and launch.
+**Bidirectional Composition.** Generate clips from code, edit them directly in Live, and reuse those edits to create new patterns, clips and scenes. Source definitions and Live instances coexist without forcing one to overwrite the other.
 
 ## Intended workflow
 
 ~~~text
-Human Editor / MCP Agent
+Code Editor / Existing Live Clips
           │
   Named Musical Objects
   Pattern · Clip · Control · Scene
@@ -44,10 +44,12 @@ For example: create Clip A; keep it while Clip B is prepared and quantized-launc
 - **Pattern backend:** Strudel first, but not a core dependency of the object model.
 - **Extension layer:** Ableton Extensions SDK for managing native Session artifacts.
 - **Launch bridge:** Max for Live only when required for documented Live Object Model operations.
-- **Agent interface:** MCP as another client of the same shared musical object API.
 - **Control layer:** reusable envelope/macro definitions, with Merge/Layer backends to be validated.
+- **Optional integrations:** MCP, OSC, controllers and other external clients may use the same object operations later. They are not prerequisites for the core workflow.
 
 **Not yet proven:** ongoing communication from an open SDK WebView to the extension host, native quantized launching through the chosen bridge, automation-envelope writing, and durable object↔clip reconciliation. See the research matrix before treating these as supported features.
+
+The core project is intended to stand on its own as a musician-facing environment. Agent friendliness is a useful consequence of a clear object model and command API, **not its primary purpose**.
 
 ## Documentation
 
