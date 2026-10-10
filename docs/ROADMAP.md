@@ -2,7 +2,7 @@
 
 **Status:** proposed milestones — no implementation milestone is claimed complete.
 
-The goal is to reach a **small, usable vertical slice** before building the full object registry, control graph, or MCP server.
+The goal is to reach a **small, usable musician-facing vertical slice** before expanding to full object composition, control backends, or optional external interfaces.
 
 ## P0 — Validate the Ableton integration boundary
 
@@ -61,29 +61,30 @@ The goal is to reach a **small, usable vertical slice** before building the full
 
 **Exit criterion:** reuse one defined control motion with more than one note clip, without rewriting either source definition.
 
-## P4 — Shared MCP / agent interface
+## P4 — Musician-facing performance workflow
 
-**Goal:** expose the *same* commands humans use, rather than a parallel DAW automation model.
+**Goal:** make the core runtime practical for composition and live performance without external automation.
 
-- [ ] MCP tools for inspect, define, transform, compose, prepare, launch and observe.
-- [ ] Permissions for observe / compose / prepare / perform.
-- [ ] Dry-run, diff, revision preconditions and operation history.
-- [ ] Cancellation and disable-agent-launch control.
-- [ ] Multi-agent conflict handling on named objects.
-- [ ] Demonstrate 'agent composes next scene, prepares it, then Live quantized-launches it'.
+- [ ] Clear editor workflow for define → evaluate → prepare → launch.
+- [ ] Inspect available patterns, clip instances, controls and scenes by name.
+- [ ] Preview prepared changes and expose source/instance differences.
+- [ ] Navigate and relaunch retained clips/scenes without losing edits.
+- [ ] Review history, resolve broken bindings and recover from failed operations.
+- [ ] Verify ordinary editing and launching stays usable throughout playback.
 
-**Exit criterion:** a human and an agent can alternate creating and launching named musical structures in one running Live Session without breaking transport timing.
+**Exit criterion:** a musician can compose, prepare, quantized-launch and revise a growing Live Session using the editor and native Live workflow alone.
 
-## P5 — Optional research tracks
+## P5 — Optional integrations and research
 
 Not on the critical path:
 
+- MCP interface for inspecting, composing, preparing and authorized launching.
+- OSC, MIDI controllers, TouchDesigner or external visual/control integration.
 - Alternative pattern backends (Tidal-inspired representations, custom DSL, MIDI import).
-- Agent-assisted pattern interpretation and similarity retrieval.
 - Higher-order transition/follow-action rules.
-- OSC, TouchDesigner or external visual/control integration.
 - Richer graph visualizations.
 - Reuse of ideas from Control Signal Graph / Signal Rack.
+- Agent-assisted pattern variations and autonomous performance, when explicitly enabled.
 
 ## Implementation order
 
@@ -96,7 +97,9 @@ P2  Scene Composition
  ↓
 P3  Control Objects / Envelope or Macro Backend
  ↓
-P4  MCP and Shared Agent Performance Interface
+P4  Musician-facing Performance Workflow
+        \
+         └── P5 Optional MCP / OSC / Other Interfaces
 ~~~
 
 ## Definition of done for each milestone
@@ -105,7 +108,7 @@ P4  MCP and Shared Agent Performance Interface
 - **Evidence:** tests/logs captured in dated devlog entries.
 - **Documentation:** update Architecture and the technical research matrix with actual findings.
 - **Safety:** no accidental overwrites of an existing clip/scene by default.
-- **Failure behavior:** current music keeps playing if preparation or agent reasoning fails.
+- **Failure behavior:** current music keeps playing if preparation or editing fails.
 - **Portability:** distinguish an SDK beta-specific implementation detail from the backend-agnostic object model.
 
 See [Concept](CONCEPT.md), [Architecture](ARCHITECTURE.md), and [SDK research](research/sdk-capabilities.md).
