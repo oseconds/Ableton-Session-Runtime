@@ -98,8 +98,8 @@ P2  Scene Composition
 P3  Control Objects / Envelope or Macro Backend
  ↓
 P4  Musician-facing Performance Workflow
-        \
-         └── P5 Optional MCP / OSC / Other Interfaces
+
+P5  Optional MCP / OSC / Other Interfaces (independent extension)
 ~~~
 
 ## Definition of done for each milestone
