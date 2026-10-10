@@ -2,6 +2,8 @@
 
 **A programmable musical object system for Ableton Live.**
 
+*Co-developed by [oseconds](https://github.com/oseconds) and ChatGPT (OpenAI, AI co-developer).*
+
 > **Status:** Early concept and architecture research. No working integration or production-ready release is claimed.
 
 Music is defined as **composable objects**, materialized as **editable Live clips**, and performed through **Ableton's native Session engine**.
@@ -60,6 +62,11 @@ For example: create Clip A; keep it while Clip B is prepared and quantized-launc
 | [Architecture decisions](docs/decisions/) | Why major design choices were made |
 
 **Docs describe the latest intended design; the devlog preserves the history.** Technical claims that depend on the Ableton SDK beta are labeled with evidence and verification status.
+
+## Development credits
+
+- **[oseconds](https://github.com/oseconds)** — Creator, creative direction, architecture, implementation and musical workflow.
+- **ChatGPT (OpenAI)** — AI co-developer: architecture exploration, technical research, design discussion, documentation, and implementation assistance.
 
 ## Origins and related work
 
