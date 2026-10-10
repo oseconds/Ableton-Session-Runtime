@@ -4,7 +4,7 @@
 
 It is not a second sound engine, a generic collection of DAW automation commands, or a Strudel-only MIDI exporter.
 
-Its aim is to let people, code, and software agents work with the **same persistent musical objects** while Ableton Live handles clip execution, launch quantization, devices, and audio.
+Its aim is to make Ableton Live's Session View **programmable, composable, and reusable**: define musical material with code, materialize it as native clips, and bring Live-edited material back into new compositions. Ableton Live handles clip execution, launch quantization, devices, and audio.
 
 > Music is defined as composable objects, materialized as editable Live clips, and performed through Ableton's native Session engine.
 
@@ -46,19 +46,17 @@ A musical definition may generate multiple independent instances. A Live instanc
 
 A Live-edited clip is readable as MIDI material, and can become an input to further composition. This is **not** a promise to reconstruct the original Strudel syntax from MIDI.
 
-### 4. Human–Agent Symmetry
+### 4. Composition over Export
 
-A musician using a code editor and an MCP-connected agent operate on the **same registry and higher-level musical commands**.
+A generated clip is **not a disposable endpoint**. It remains editable and can be referenced as material for further clips, control layers, or cross-track scenes.
 
-Agents may propose, prepare, compose, inspect, and—when permitted—launch. This differs from making the DAW itself into an agent-exclusive automation target.
-
-The performance policy must make automatic actions visible, cancellable, and bounded.
+Preparing a musical object and performing it are different operations. Both the musician and Live can change performance state independently of the source definition.
 
 ### 5. Engine Independence
 
 Strudel is a practical first **pattern frontend/backend**, not the identity of the project.
 
-Later adapters may provide MIDI imports, custom algorithms, Tidal-style pattern transformations, OSC, control signals, or agent-authored definitions without changing the core object model.
+Later adapters may provide MIDI imports, custom algorithms, Tidal-style pattern transformations, OSC or reusable control signals without changing the core object model.
 
 ## Musical object vocabulary
 
@@ -95,14 +93,11 @@ The normal operation is **create and preserve**. Overwriting or deleting existin
 
 The abstract Control object should survive even if an automation-envelope backend is unavailable.
 
-## Relationship to agentic music
+## Optional external interfaces
 
-Agent integration is a first-class interface to the same system, not a separate musical engine.
+The named musical object model can later be exposed to **MCP agents, OSC clients, controllers, and other software**. Such clients would reuse the same definition, composition, preparation, and launch operations as the human editor.
 
-- **Compositional latency** is allowed: an agent may need seconds to devise a variation.
-- **Musical timing** remains Live's responsibility after a prepared launch has been requested.
-- **Permission** is explicit: agents may be limited to observe, propose, prepare, or perform.
-- **Safety** is structural: non-destructive default, preview/diff/snapshots, scoped track/scene selection, and a reliable way to stop agent-driven launches.
+These are **secondary integrations**, not essential to the system's identity or first working prototype. A musician using the editor and Live alone should be able to use the complete core workflow. If autonomous clients are added, their launch permissions and non-destructive behavior must be explicit.
 
 ## What this project is not
 
@@ -116,7 +111,7 @@ Agent integration is a first-class interface to the same system, not a separate 
 
 A person can write a small pattern, create an editable native Session clip, quantized-launch it while preserving the previous clip, and then reference two retained clips to create a third—all without manual MIDI note entry.
 
-An agent should eventually be able to perform **those same high-level operations** through MCP, with explicit execution permissions.
+The first useful release does **not** depend on MCP, AI, or autonomous performers. Optional external interfaces can be added after the core musical workflow is stable.
 
 ## Related projects and origins
 
