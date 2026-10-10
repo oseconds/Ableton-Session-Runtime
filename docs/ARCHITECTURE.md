@@ -6,9 +6,9 @@
 
 ~~~text
             ┌────────────────────────────────────────┐
-            │ Human Editor / MCP Agent / OSC Adapter │
+            │ Code Editor / Existing Live Material   │
             └───────────────────┬────────────────────┘
-                                │ semantic commands
+                                │ musical operations
                   ┌─────────────▼─────────────┐
                   │   Musical Object API      │
                   │  IDs / versions / rights  │
@@ -41,7 +41,7 @@
                    └─────────────────────────┘
 ~~~
 
-The editor and the MCP adapter are **different clients of one application core**. Neither owns the registry or timing model.
+The **code editor and Live Session workflow are the primary interfaces**. Optional external clients (MCP, OSC, controllers) may call the same application services later without changing the music object model.
 
 ## Responsibilities
 
@@ -51,10 +51,10 @@ The editor and the MCP adapter are **different clients of one application core**
 | Pattern backend | Evaluation of bounded pattern window | Audio playback |
 | Object registry | Identity, reference resolution, revisions, binding metadata | Native Live clock |
 | Composition engine | Recipes, MIDI transformations, scene selection | Audio/DSP |
-| Live projection | New clips/scenes, notes, external-binding validation | Agent intent |
+| Live projection | New clips/scenes, notes, external-binding validation | Source interpretation |
 | M4L bridge (if needed) | ClipSlot/Scene launch; parameter-routing access | Pattern grammar |
 | Ableton Live | Playback, quantization, instruments, native clip state | Code registry semantics |
-| MCP adapter | Discoverable structured operations, permissions and results | Separate duplicated DAW state |
+| Optional external adapters | Structured access to existing operations | A separate musical core or timing engine |
 
 ## Object identity: definition vs instance
 
@@ -147,7 +147,7 @@ Be precise:
 - 'Global' refers to the current Live global clip-trigger setting.
 - The next quantization grid boundary may occur *before* the end of the previously playing clip's loop.
 - Native launch is preferable to host-side sleeps/timers for musical precision.
-- Agent reasoning and RPC completion cannot be used as beat-level clocks.
+- Host/editor processing latency must not be used as a beat-level clock.
 - Launch requests should carry their destination and policy and return whether the request was accepted; actual playback state may need separate observation.
 
 The original source pattern's cycle semantics and a Session clip's loop length are not automatically identical.
@@ -177,7 +177,7 @@ Normalization includes pitch bounds, clipping/rebasing negative times, duration 
 4. Long-cycle functions may require a longer materialization horizon.
 5. Device/audio effects from Strudel should not silently pretend to be portable MIDI note attributes.
 
-Record materialization settings with each instance so a user/agent can explain what was generated.
+Record materialization settings with each instance so a musician or external client can inspect and reproduce what was generated.
 
 ## Clip composition
 
@@ -237,20 +237,18 @@ On reopening a set:
 4. Provide repair/relink operations; do not silently overwrite hand-edited notes.
 5. Surface drift between source revision, generated snapshot, and current MIDI.
 
-This makes the project useful to both Git-based workflows and agents, while avoiding pretending that the current beta SDK provides project-native durable metadata storage.
+This supports reproducible, inspectable composition and Git-based workflows without pretending that the current beta SDK provides project-native durable metadata storage.
 
-## Agent execution model
+## Optional external-client integration
 
-MCP should expose the same semantic command handlers as the editor. Suggested roles:
+The musical object API should remain understandable and useful **without** any agent or network client. A future MCP, OSC, controller or other adapter can reuse its semantic operations:
 
-- **Observe**: list/inspect registry and Live playback.
-- **Compose**: create definitions, previews, snapshots.
-- **Prepare**: materialize only into authorized/available locations.
-- **Perform**: queue allowed clip/scene launches.
+- **Inspect**: definitions, instances, Live bindings, and current playback.
+- **Compose**: source revisions and non-destructive musical transformations.
+- **Prepare**: create artifacts in selected Live slots.
+- **Launch**: request native Session performance, subject to the caller's permissions.
 
-Requirements: structured error reporting, input validation, revision preconditions, non-destructive defaults, dry-run/diff, cancellation, and one clear 'disable agent launches' switch.
-
-No agent should depend on continuously streaming MIDI notes through MCP.
+Remote/autonomous callers should have explicit access controls, revision checks, and a way to disable automated launches. These are adapter requirements, **not prerequisites for building the core runtime**.
 
 ## Thin integration strategy
 
