@@ -31,6 +31,9 @@
 | Live-native Follow Action configuration through public LOM | Not present in examined Clip/Scene public LOM | **No confirmed public API** |
 | Python Remote Script methods for Follow Actions/automation | Third-party ALiveMCP documentation | **Experimental and unverified locally** |
 | Persistent registry ↔ Live clip binding across project reopen | Proposed design | **Hypothesis** |
+| M4L pattr and pattrstorage saved in Live Set | Official Cycling '74 docs; m4l-jweb implementation reference | **Documented/reference; ASR untested** |
+| M4L live.object Use Persistent Mapping | Official Cycling '74 live.object reference | **Documented; ASR clip lifecycle untested** |
+| Native Clip Info Text getter/setter | No confirmed public SDK/M4L accessor; third-party annotation commands are stubs | **Unsupported in examined APIs** |
 
 ## References checked
 
@@ -42,6 +45,9 @@
 - [Scene — fire, scene state](https://docs.cycling74.com/apiref/lom/scene/)
 - [Song — clip_trigger_quantization, current_song_time](https://docs.cycling74.com/apiref/lom/song/)
 - [Ableton Live 12 Manual — Clip Envelopes, including Unlinked Envelopes](https://www.ableton.com/en/live-manual/12/clip-envelopes/)
+- [Cycling '74 — live.object Use Persistent Mapping](https://docs.cycling74.com/reference/live.object)
+- [Cycling '74 — Saving State with pattr/pattrstorage](https://docs.cycling74.com/userguide/pattr/)
+- [Cycling '74 — pattr reference (Stored Only, Blob and dictionary)](https://docs.cycling74.com/reference/pattr/)
 
 **Important launch detail:** ClipSlot.fire() accepts an optional launch_quantization argument; if provided it can override Global Quantization. The documented Scene.fire() method does **not** expose the same quantization override parameter, so do not write a Scene API abstraction assuming identical signatures.
 
@@ -62,6 +68,7 @@ Strudelton is a **valuable potential starting point**, but its source/editor lic
 ### Experimental/community implementation
 
 - [zandermax/alivemcp](https://github.com/zandermax/alivemcp): publicly documents get_clip_follow_action, set_clip_follow_action and set_follow_action_time, plus automation envelope operations in a Python Remote Script. Some methods appear to depend on host capabilities not exposed in the official M4L LOM. **Treat as an experiment to verify, not a dependency or proof of official support.**
+- [alienmind/m4l-jweb state architecture](https://github.com/alienmind/m4l-jweb/blob/main/doc/ARCHITECTURE.md): implemented **dict+pattr Blob** pattern to save JSON-like device state inside Live Set. Inspect and test in the ASR context.
 
 ## Prior assumptions to correct
 
@@ -123,6 +130,7 @@ The SDK development environment and installed/managed extension host may differ 
 
 ### T06 — Persistence and reconciliation
 
+- Run the targeted [metadata research M01–M05 experiments](clip-metadata-persistence.md), including live.object persistent mapping and pattr/pattrstorage data round-trip.
 - Create A, save and reopen the Live Set.
 - Rename, duplicate, reorder or delete clips.
 - **Pass:** object registry resolves uniquely or reports ambiguity and offers relinking. It must not silently modify arbitrary slots.
