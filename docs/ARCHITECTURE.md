@@ -227,7 +227,7 @@ Neither should be treated as fully available until validated. Avoid implying two
 
 ## Registry persistence and reconciliation
 
-Prefer a versioned, diffable registry format in the repository/project workspace, with explicit synchronization to the saved Live Set when feasible. The exact persistence mechanism is **unresolved**.
+**The registry persistence mechanism remains unresolved.** An early proposal favored versioned external JSON; research on 2026-12-04 identified a potentially simpler Set-embedded approach using Max for Live **dict + parameter-enabled pattr** (or pattrstorage) and **live.object Use Persistent Mapping**. Those official storage primitives exist, and m4l-jweb has a concrete dict+pattr implementation; **ASR's clip lifecycle and registry round-trip are not yet validated**. The registry should retain an abstract persistence interface; external JSON export remains valuable for portability and recovery. See [Clip Metadata & Persistence Research](research/clip-metadata-persistence.md).
 
 On reopening a set:
 
@@ -236,6 +236,7 @@ On reopening a set:
 3. Mark missing/duplicated/renamed resources as unresolved where identity is ambiguous.
 4. Provide repair/relink operations; do not silently overwrite hand-edited notes.
 5. Surface drift between source revision, generated snapshot, and current MIDI.
+6. Distinguish **clip-attached** name/notes from **device-attached** embedded registry state. Detect copied ID markers, missing devices and duplicated registry devices.
 
 This supports reproducible, inspectable composition and Git-based workflows without pretending that the current beta SDK provides project-native durable metadata storage.
 
@@ -260,5 +261,6 @@ The proposed WebView-to-extension localhost POST channel is **unverified**; offi
 
 - [Concept](CONCEPT.md)
 - [Technical research and verification matrix](research/sdk-capabilities.md)
+- [Clip metadata and embedded registry research](research/clip-metadata-persistence.md)
 - [Roadmap](ROADMAP.md)
 - [2026-10-10 concept evolution](../devlog/2026-10-10-concept-evolution.md)
