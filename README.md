@@ -60,7 +60,9 @@ The core project is intended to stand on its own as a musician-facing environmen
 | [Architecture](docs/ARCHITECTURE.md) | Registry, composition, preparation and Live integration |
 | [Roadmap](docs/ROADMAP.md) | Milestones and proof-of-concept acceptance criteria |
 | [SDK research](docs/research/sdk-capabilities.md) | Official sources, implementation references and open tests |
+| [Clip metadata and Set persistence](docs/research/clip-metadata-persistence.md) | Exploring clip names, M4L pattr and persistent mappings |
 | [Development log — 2026-10-10](devlog/2026-10-10-concept-evolution.md) | Chronological record of the original discussion and design evolution |
+| [Development log — 2026-12-04](devlog/2026-12-04-related-projects-and-metadata.md) | Related projects and the evolution of metadata/persistence ideas |
 | [Architecture decisions](docs/decisions/) | Why major design choices were made |
 
 **Docs describe the latest intended design; the devlog preserves the history.** Technical claims that depend on the Ableton SDK beta are labeled with evidence and verification status.
