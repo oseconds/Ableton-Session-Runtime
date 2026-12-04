@@ -32,6 +32,7 @@ The goal is to reach a **small, usable musician-facing vertical slice** before e
 - [ ] Non-destructive Stack and Concat operations that create new clip instances.
 - [ ] Detect occupied slots and avoid unintended overwrites.
 - [ ] Save/reopen and relink registry objects to Live artifacts.
+- [ ] Evaluate a small clip-name token plus a **Set-embedded M4L registry** against an external JSON fallback (tests M01–M05 in [metadata research](research/clip-metadata-persistence.md)); do not make the P0 proof depend on this.
 
 **Exit criterion:** generate A; generate B; edit A by hand; snapshot A; create C from selected A+B inputs without modifying A or B.
 
@@ -106,7 +107,7 @@ P5  Optional MCP / OSC / Other Interfaces (independent extension)
 
 - **Demonstration:** reproducible in the target Live beta.
 - **Evidence:** tests/logs captured in dated devlog entries.
-- **Documentation:** update Architecture and the technical research matrix with actual findings.
+- **Documentation:** update Architecture, technical research and [metadata/persistence research](research/clip-metadata-persistence.md) with actual findings.
 - **Safety:** no accidental overwrites of an existing clip/scene by default.
 - **Failure behavior:** current music keeps playing if preparation or editing fails.
 - **Portability:** distinguish an SDK beta-specific implementation detail from the backend-agnostic object model.
