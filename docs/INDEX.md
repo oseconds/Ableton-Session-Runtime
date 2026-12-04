@@ -11,6 +11,7 @@ The documentation is organized by **purpose**, not by implementation language.
 | [Roadmap](ROADMAP.md) | Milestones, acceptance criteria, priorities | Revise as experiments succeed or fail |
 | [SDK Capabilities](research/sdk-capabilities.md) | Official references, unknowns and explicit test plan | Mark verified results **with version/evidence** |
 | [Clip Metadata & Persistence](research/clip-metadata-persistence.md) | Clip names, Info Text, pattr/pattrstorage, persistent mapping, Set-embedded registry | Research with explicit pass/fail tests before adopting an approach |
+| [Live 13 Musical Object Possibilities](research/live-13-musical-object-possibilities.md) | New native clip types, control gestures, Rack curves, and architectural hypotheses | **Exploration only**; no roadmap commitment without experiments |
 | [ADR 0001](decisions/0001-musical-objects-and-instances.md) | Definitions and instances stay distinct | Retain decision history; supersede with new ADR |
 | [ADR 0002](decisions/0002-prepare-then-quantized-launch.md) | Build artifacts first, then native quantized launch | Retain decision history; supersede with new ADR |
 
