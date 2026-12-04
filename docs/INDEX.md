@@ -10,12 +10,14 @@ The documentation is organized by **purpose**, not by implementation language.
 | [Architecture](ARCHITECTURE.md) | Current proposed boundaries, data model, workflows | Maintain as the **latest design** |
 | [Roadmap](ROADMAP.md) | Milestones, acceptance criteria, priorities | Revise as experiments succeed or fail |
 | [SDK Capabilities](research/sdk-capabilities.md) | Official references, unknowns and explicit test plan | Mark verified results **with version/evidence** |
+| [Clip Metadata & Persistence](research/clip-metadata-persistence.md) | Clip names, Info Text, pattr/pattrstorage, persistent mapping, Set-embedded registry | Research with explicit pass/fail tests before adopting an approach |
 | [ADR 0001](decisions/0001-musical-objects-and-instances.md) | Definitions and instances stay distinct | Retain decision history; supersede with new ADR |
 | [ADR 0002](decisions/0002-prepare-then-quantized-launch.md) | Build artifacts first, then native quantized launch | Retain decision history; supersede with new ADR |
 
 ## Historical notes
 
 - [2026-10-10 — Concept Evolution](../devlog/2026-10-10-concept-evolution.md)
+- [2026-12-04 — Related Projects and Metadata Discovery](../devlog/2026-12-04-related-projects-and-metadata.md)
 
 ## How documents are maintained
 
@@ -30,6 +32,7 @@ Recommended future log names:
 ~~~text
 devlog/
   2026-10-10-concept-evolution.md
+  2026-12-04-related-projects-and-metadata.md
   2026-10-xx-webview-post-test.md
   2026-10-xx-quantized-launch-test.md
 ~~~
