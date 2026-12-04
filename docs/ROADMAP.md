@@ -87,6 +87,12 @@ Not on the critical path:
 - Reuse of ideas from Control Signal Graph / Signal Rack.
 - Agent-assisted pattern variations and autonomous performance, when explicitly enabled.
 
+## Research backlog — not committed milestones
+
+The [Live 13 Musical Object Possibilities](research/live-13-musical-object-possibilities.md) document records potential native Step Sequencer and return-track Envelope Clip projections, Capture Automation as reusable control material, nonlinear Macro Mapping Curves, and Live 12/13 metadata persistence comparisons.
+
+These are **ideas and verification experiments**, not new deliverables or P0 blockers. In particular, do not assume the Extensions SDK can create/read native Step Sequencer rows or programmatically write return-track Envelope Clips. Promote an item to P1–P4 only after the relevant API and musical benefit are demonstrated in Live.
+
 ## Implementation order
 
 ~~~text
